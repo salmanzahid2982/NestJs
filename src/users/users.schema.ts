@@ -15,7 +15,7 @@ export class User extends Document {
   role: Role;
 
   @Prop({ default: () => Math.floor(Math.random() * 1000000) })
-  userId: number; // Ensure this has a default value
+  userId: number;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

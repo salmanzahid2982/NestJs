@@ -1,7 +1,7 @@
 export enum Role {
   SUPER_ADMIN = 'super-admin',
   ADMIN = 'admin',
-  USER = 'employee',
+  EMPLOYEE = 'employee',
 }
 
 export const RESPONSE_MESSAGES = {

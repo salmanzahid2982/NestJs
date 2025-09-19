@@ -1,6 +1,6 @@
 import { Role } from 'src/Utils/consts';
 
-export type JwtUser = {
-  userId?: number | null;
-  role: Role;
-};
+export class JwtUser {
+  userId!: number;
+  role!: Role;
+}
