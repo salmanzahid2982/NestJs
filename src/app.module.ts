@@ -7,6 +7,7 @@ import { CatsModule } from './cats/cats.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { ConfigModule } from '@nestjs/config';
 @Module({
   imports: [
     GraphQLModule.forRoot<ApolloDriverConfig>({
@@ -14,7 +15,8 @@ import { AuthModule } from './auth/auth.module';
       autoSchemaFile: true,
       playground: true,
     }),
-    MongooseModule.forRoot('mongodb://localhost/nest'),
+    ConfigModule.forRoot({ isGlobal: true }),
+    MongooseModule.forRoot(`mongodb://localhost/${process.env.DB_NAME}`),
     CatsModule,
     UsersModule,
     AuthModule,

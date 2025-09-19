@@ -1,9 +1,10 @@
 import { Args, Mutation, Resolver } from '@nestjs/graphql';
-// import { CreateUserInput } from 'src/users/dto/create-user.input';
-// import { User } from 'src/users/entities/user.entity';
 import { AuthService } from './auth.service';
-import { UserInput } from 'src/users/users.input';
-import { CreateUserDto } from 'src/users/dto/create-user.input';
+import { UserInput } from 'src/users/types/users.input';
+import { CreateUserDto } from 'src/users/dto/create-user.dto';
+import { AuthInput } from './types/auth.input';
+// import { SignInDTO } from './dto/signin.dto';
+import { AuthPayload } from './entities/auth-payload';
 
 @Resolver()
 export class AuthResolver {
@@ -12,5 +13,11 @@ export class AuthResolver {
   @Mutation(() => CreateUserDto)
   signUp(@Args('input') input: UserInput) {
     return this.authService.registerUser(input);
+  }
+
+  @Mutation(() => AuthPayload)
+  async signIn(@Args('input') input: AuthInput) {
+    const user = await this.authService.validateLocalUser(input);
+    return this.authService.login(user);
   }
 }

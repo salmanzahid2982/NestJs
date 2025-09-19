@@ -1,19 +1,21 @@
+// In your users.schema.ts
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
-
-export type UserDocument = HydratedDocument<User>;
+import { Document } from 'mongoose';
+import { Role } from 'src/Utils/consts';
 
 @Schema()
-export class User {
-  @Prop()
-  username: string;
-
-  @Prop()
+export class User extends Document {
+  @Prop({ required: true, unique: true })
   email: string;
 
-  @Prop()
+  @Prop({ required: true })
   password: string;
 
+  @Prop({ required: true })
+  role: Role;
+
+  @Prop({ default: () => Math.floor(Math.random() * 1000000) })
+  userId: number; // Ensure this has a default value
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
