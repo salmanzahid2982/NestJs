@@ -32,7 +32,9 @@ export class AuthService {
   }
 
   async validateLocalUser({ email, password }: AuthInput) {
+    console.log(email,">>> email", password, ">>> password");
     const user = await this.userModel.findOne({ email }).exec();
+    console.log(user,">>>> user >>>>>")
     if (!user) {
       throw new UnauthorizedException(RESPONSE_MESSAGES.USER_NOT_FOUND);
     }

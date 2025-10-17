@@ -17,6 +17,7 @@ export class AuthResolver {
 
   @Mutation(() => AuthPayload)
   async signIn(@Args('input') input: AuthInput) {
+    console.log("signin",">>>working fine<<<");
     const user = await this.authService.validateLocalUser(input);
     return this.authService.login(user);
   }
